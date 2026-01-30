@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TenderBits | Premium Frozen Foods</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --beige: #f6efe6;
+  --dark: #3c352d;
+  --accent: #c5ae91;
+}
+
+body { margin:0; font-family: Arial,sans-serif; background:var(--beige); color:var(--dark); }
+
+/* BUTTONS */
+.btn, .card .cardOverlay a, button, .floating-buttons a {
+  background: var(--accent);
+  color: var(--dark);
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b59978, 0 8px 15px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.btn:hover, .card .cardOverlay a:hover, button:hover, .floating-buttons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #b59978, 0 12px 20px rgba(0,0,0,0.3);
+}
+.btn:active, .card .cardOverlay a:active, button:active, .floating-buttons a:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 #b59978, 0 6px 10px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+header {
+  background: url('https://image2url.com/r2/default/images/1769772965775-4e0d55a6-a579-459d-b01f-86b779a59b0b.png') center/cover no-repeat;
+  height: 400px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  position: relative;
+}
+header::after {
+  content:"";
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.4);
+}
+header .hero-content { position:relative; z-index:1; }
+header h1 { font-size:2.8rem; margin-bottom:10px; }
+header p { font-size:1.1rem; margin-bottom:15px; }
+
+/* SECTIONS */
+section { max-width:1200px; margin:auto; padding:40px 20px; }
+h2 { text-align:center; margin-bottom:30px; font-size:2rem; }
+
+/* PRODUCTS */
+.products {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap:20px;
+}
+.card {
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition: transform 0.3s;
+}
+.card img { width:100%; height:250px; object-fit:cover; transition: transform 0.3s; }
+.card:hover img { transform: scale(1.05); }
+.card .cardOverlay { background: rgba(0,0,0,0.5); color:white; padding:15px; text-align:center; }
+.card .cardOverlay h3 { margin:0; font-size:1.3rem; }
+.card .cardOverlay p { margin:5px 0 10px 0; }
+.card .cardOverlay a { display:inline-block; margin-top:5px; background: var(--accent); padding:8px 15px; border-radius:25px; color: var(--dark); font-weight:bold; text-decoration:none; transition: transform 0.2s; }
+.card .cardOverlay a:hover { transform: scale(1.1); }
+
+/* FOOTER */
+footer {
+  background: #e2d6c4;
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+footer h3 { margin-bottom:15px; }
+footer p, footer a { font-size:0.9rem; color: var(--dark); text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+footer .social-icons a { margin-right:10px; font-size:20px; }
+
+/* FLOATING BUTTONS */
+.floating-buttons {
+  position: fixed;
+  bottom:25px;
+  right:25px;
+  display:flex;
+  flex-direction: column;
+  gap:12px;
+  z-index:1000;
+}
+.floating-buttons a { width:42px; height:42px; border-radius:50%; line-height:42px; text-align:center; font-weight:bold; text-decoration:none; color:white; font-size:18px; }
+.whatsapp { background:#25D366; }
+.call { background:#d32f2f; }
+.instagram { background:#C13584; }
+
+/* RECIPE POPUP */
+#recipeModal {
+  display:none;
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+#recipeBox {
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  max-width:500px;
+  width:90%;
+  max-height:80%;
+  overflow-y:auto;
+  position:relative;
+  text-align:left;
+}
+#recipeBox h3 { text-align:center; margin-bottom:15px; }
+#recipeBox button.closeRecipe {
+  position:absolute;
+  top:10px; right:10px;
+  background:red; color:white; border:none; border-radius:50%;
+  width:30px; height:30px; font-weight:bold; cursor:pointer;
+}
+
+/* ADMIN PANEL */
+#adminModal {
+  display:none;
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:3000;
+}
+#adminBox {
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  max-width:450px;
+  width:95%;
+  max-height:90%;
+  overflow-y:auto;
+  position:relative;
+}
+#adminBox button.closeAdmin {
+  position:absolute;
+  top:10px; right:10px;
+  background:red; color:white; border:none; border-radius:50%;
+  width:35px; height:35px; font-weight:bold; cursor:pointer;
+}
+#adminControls input, #adminControls textarea { width:90%; padding:8px; margin-top:5px; }
+
+/* MEDIA */
+@media (max-width:600px){ .card img { height:180px; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hero-content">
+    <h1>TenderBits</h1>
+    <p>Premium Frozen Foods • Hygienic • Delicious</p>
+    <a class="btn" href="https://wa.me/03214630006">Order Now</a>
+  </div>
+</header>
+
+<!-- PRODUCTS -->
+<section>
+  <h2>Our Menu</h2>
+  <div class="products" id="productContainer"></div>
+</section>
+
+<!-- RECIPE POPUP -->
+<div id="recipeModal">
+  <div id="recipeBox">
+    <button class="closeRecipe" onclick="closeRecipe()">X</button>
+    <h3 id="recipeTitle"></h3>
+    <p id="recipeContent"></p>
+  </div>
+</div>
+
+<!-- HIDDEN ADMIN PANEL -->
+<div id="adminModal">
+  <div id="adminBox">
+    <button class="closeAdmin" onclick="closeAdmin()">X</button>
+    <h2>Owner Dashboard</h2>
+    <input type="password" id="adminPin" placeholder="Enter PIN">
+    <button onclick="adminLogin()">Login</button>
+    <p id="loginMsg" style="color:red;margin-top:10px;"></p>
+
+    <div id="adminControls" style="display:none;margin-top:20px;text-align:left;">
+      <h3>Manage Products</h3>
+      <input id="prodName" placeholder="Product Name">
+      <input id="prodPrice" placeholder="Price / Pack">
+      <input id="prodMsg" placeholder="WhatsApp Message">
+      <input id="prodImg" placeholder="Image URL">
+      <textarea id="prodRecipe" placeholder="Recipe"></textarea>
+      <button onclick="addProduct()">Add Product</button>
+      <div id="productList" style="margin-top:10px;"></div>
+
+      <h3>Manage Reviews</h3>
+      <textarea id="reviewText" placeholder="Add review here"></textarea>
+      <button onclick="addReview()">Add Review</button>
+      <div id="reviewList" style="margin-top:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <img src="https://image2url.com/r2/default/images/1769777052322-00fc2f88-8e3a-4d70-9de9-28d616c84ad4.png" alt="TenderBits Logo" style="width:120px;margin-bottom:15px;">
+    <p>Contact: 03214630006<br>Email: tenderbits1@gmail.com<br>Address: Lahore, Pakistan</p>
+  </div>
+  <div>
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a><br>
+    <a href="about.html">About Us</a><br>
+    <a href="privacy.html">Privacy Policy</a><br>
+    <a href="term.html">Terms & Conditions</a>
+  </div>
+  <div>
+    <h3>Follow Us</h3>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/tenderbits1/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61579462055252" target="_blank"><i class="fab fa-facebook"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-buttons">
+  <a class="whatsapp" href="https://wa.me/03214630006"><i class="fab fa-whatsapp"></i></a>
+  <a class="call" href="tel:03214630006"><i class="fas fa-phone"></i></a>
+  <a class="instagram" href="https://www.instagram.com/tenderbits1/"><i class="fab fa-instagram"></i></a>
+</div>
+
+<script>
+// PRODUCTS DATA
+let products = [
+{name:"Shami Kebab", price:"700 PKR / 12 pcs", msg:"Hi TenderBits! I want Shami Kebab.", img:"https://image2url.com/r2/default/images/1769776720103-275dd37e-401b-40b5-b242-80ee0f1be4bb.png", recipe:"1. Mix beef and spices.\n2. Make kebab shapes.\n3. Fry until golden brown."},
+{name:"Beef Shami Kebab", price:"900 PKR / 12 pcs", msg:"Hi TenderBits! I want Beef Shami Kebab.", img:"https://image2url.com/r2/default/images/1769776526775-97c7c30b-0ea0-46eb-b9b7-6723091aa7d5.png", recipe:"1. Mix beef and spices.\n2. Shape into patties.\n3. Fry until cooked."},
+{name:"Chicken Samosas", price:"300 PKR / 12 pcs", msg:"Hi TenderBits! I want Chicken Samosas.", img:"https://image2url.com/r2/default/images/1769785027720-d59c2b90-b42d-4083-bafb-9ab40233c5b1.png", recipe:"1. Prepare chicken filling.\n2. Stuff into samosa sheets.\n3. Deep fry until golden."},
+{name:"Chicken Tikka Samosas", price:"350 PKR / 12 pcs", msg:"Hi TenderBits! I want Chicken Tikka Samosas.", img:"https://image2url.com/r2/default/images/1769785069185-a95ec08f-0107-428f-af9c-00d1374949d8.png", recipe:"1. Prepare chicken tikka filling.\n2. Stuff into samosa sheets.\n3. Fry until golden."},
+{name:"Malai Boti Samosas", price:"350 PKR / 12 pcs", msg:"Hi TenderBits! I want Malai Boti Samosas.", img:"https://image2url.com/r2/default/images/1769785100329-cdf318b8-29fa-43ae-8bdd-b234967f22ea.png", recipe:"1. Prepare malai boti filling.\n2. Stuff into samosa sheets.\n3. Fry until golden."},
+{name:"Chicken Nuggets", price:"1700 PKR / 1 Kg", msg:"Hi TenderBits! I want Chicken Nuggets.", img:"https://image2url.com/r2/default/images/1769776681011-fcc63b53-0ce4-48ec-aaa5-bb3410d01558.png", recipe:"1. Cut chicken.\n2. Coat with breadcrumbs.\n3. Fry until golden."},
+{name:"Spring Rolls", price:"400 PKR / 12 pcs", msg:"Hi TenderBits! I want Spring Rolls.", img:"https://image2url.com/r2/default/images/1769776935616-fcec2583-e3fd-419f-a271-4c15fb3107c5.png", recipe:"1. Prepare veggie or chicken filling.\n2. Roll in spring roll sheets.\n3. Fry until golden."},
+{name:"Cream Nut Date", price:"2000 PKR / 1 Kg", msg:"Hi TenderBits! I want Cream Nut Date.", img:"https://image2url.com/r2/default/images/1769783684639-b3ed7fa2-6850-4956-8357-8f1e719a5412.png", recipe:"1. Cut dates in half.\n2. Fill with cream and nuts.\n3. Refrigerate before serving."}
+];
+
+// REVIEWS DATA
+let reviews = ["⭐⭐⭐⭐⭐ Amazing quality!","⭐⭐⭐⭐⭐ Tastes homemade."];
+
+// RENDER PRODUCTS
+const container = document.getElementById("productContainer");
+function renderProducts(){
+  container.innerHTML="";
+  products.forEach((p,i)=>{
+    const card = document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <img src="${p.img}" alt="${p.name}">
+      <div class="cardOverlay">
+        <h3>${p.name}</h3>
+        <p>${p.price}</p>
+        <a href="https://wa.me/03214630006?text=${encodeURIComponent(p.msg)}" target="_blank">Order Now</a><br>
+        <a class="btn" onclick="showRecipe(${i})">Show Recipe</a>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+renderProducts();
+
+// SHOW RECIPE
+function showRecipe(index){
+  const modal=document.getElementById("recipeModal");
+  document.getElementById("recipeTitle").innerText=products[index].name;
+  document.getElementById("recipeContent").innerText=products[index].recipe;
+  modal.style.display="flex";
+}
+function closeRecipe(){ document.getElementById("recipeModal").style.display="none"; }
+
+// ADMIN PANEL
+function ownerLogin(){ document.getElementById("adminModal").style.display="flex"; }
+function closeAdmin(){ document.getElementById("adminModal").style.display="none"; }
+function adminLogin(){
+  const pin = document.getElementById("adminPin").value;
+  if(pin==="7860"){ 
+    document.getElementById("loginMsg").innerText="";
+    document.getElementById("adminControls").style.display="block";
+    renderProductList();
+    renderReviewList();
+    alert("Welcome Owner 👑");
+  } else { document.getElementById("loginMsg").innerText="Wrong PIN ❌"; }
+}
+
+// ADMIN PRODUCT FUNCTIONS
+function addProduct(){
+  const n=document.getElementById("prodName").value;
+  const p=document.getElementById("prodPrice").value;
+  const m=document.getElementById("prodMsg").value;
+  const i=document.getElementById("prodImg").value;
+  const r=document.getElementById("prodRecipe").value;
+  if(n && p && m && i){
+    products.push({name:n, price:p, msg:m, img:i, recipe:r || "Recipe not added"});
+    renderProductList();
+    renderProducts();
+    document.getElementById("prodName").value="";
+    document.getElementById("prodPrice").value="";
+    document.getElementById("prodMsg").value="";
+    document.getElementById("prodImg").value="";
+    document.getElementById("prodRecipe").value="";
+  } else alert("Fill all fields");
+}
+function deleteProduct(index){ products.splice(index,1); renderProductList(); renderProducts(); }
+function editProduct(index){
+  const p=products[index];
+  const newName = prompt("Edit Name:", p.name);
+  const newPrice = prompt("Edit Price:", p.price);
+  const newMsg = prompt("Edit WhatsApp Message:", p.msg);
+  const newImg = prompt("Edit Image URL:", p.img);
+  const newRecipe = prompt("Edit Recipe:", p.recipe);
+  if(newName && newPrice && newMsg && newImg && newRecipe){
+    products[index]={name:newName, price:newPrice, msg:newMsg, img:newImg, recipe:newRecipe};
+    renderProductList(); renderProducts();
+  }
+}
+function renderProductList(){
+  const list=document.getElementById("productList");
+  list.innerHTML="";
+  products.forEach((p,i)=>{
+    const div=document.createElement("div");
+    div.style="background:#f4ede0;padding:6px;margin-top:5px;border-radius:5px;display:flex;justify-content:space-between;align-items:center;";
+    div.innerHTML=`${p.name} <span>
+      <button onclick="editProduct(${i})" style="background:orange;color:white;padding:3px 7px;border:none;border-radius:4px;margin-right:5px;cursor:pointer;">Edit</button>
+      <button onclick="deleteProduct(${i})" style="background:red;color:white;padding:3px 7px;border:none;border-radius:4px;cursor:pointer;">Delete</button>
+    </span>`;
+    list.appendChild(div);
+  });
+}
+
+// ADMIN REVIEW FUNCTIONS
+function addReview(){
+  const r=document.getElementById("reviewText").value;
+  if(r){ reviews.push(r); renderReviewList(); document.getElementById("reviewText").value=""; } else alert("Write something");
+}
+function deleteReview(index){ reviews.splice(index,1); renderReviewList(); }
+function editReview(index){
+  const r=prompt("Edit Review:", reviews[index]);
+  if(r){ reviews[index]=r; renderReviewList(); }
+}
+function renderReviewList(){
+  const list=document.getElementById("reviewList");
+  list.innerHTML="";
+  reviews.forEach((r,i)=>{
+    const div=document.createElement("div");
+    div.style="background:#f4ede0;padding:6px;margin-top:5px;border-radius:5px;display:flex;justify-content:space-between;align-items:center;";
+    div.innerHTML=`${r} <span>
+      <button onclick="editReview(${i})" style="background:orange;color:white;padding:3px 7px;border:none;border-radius:4px;margin-right:5px;cursor:pointer;">Edit</button>
+      <button onclick="deleteReview(${i})" style="background:red;color:white;padding:3px 7px;border:none;border-radius:4px;cursor:pointer;">Delete</button>
+    </span>`;
+    list.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
+
+
+
+
+
